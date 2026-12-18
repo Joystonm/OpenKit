@@ -1,0 +1,298 @@
+import { defineTools } from '../define'
+import type { ToolMeta } from '@/types/tool'
+
+/**
+ * Utility tools.
+ *
+ * Everything here runs entirely in the browser — no value you type is ever
+ * sent anywhere. Each entry lazy-loads its own implementation.
+ */
+export const utilityTools: ToolMeta[] = defineTools([
+  {
+    id: 'unit-converter',
+    name: 'Unit Converter',
+    slug: 'unit-converter',
+    description:
+      'Convert measurements between length, mass, volume, area, temperature, speed, data, time, pressure and energy units.',
+    categoryId: 'utilities',
+    icon: 'ArrowLeftRight',
+    keywords: [
+      'measurement',
+      'metric',
+      'imperial',
+      'conversion factor',
+      'swap units',
+      'quick reference',
+    ],
+    tags: ['utilities', 'converter', 'units'],
+    aliases: [
+      'convert 5 feet to metres',
+      'how many ounces in a kilogram',
+      'change a measurement from one unit to another',
+      'convert units of measurement',
+    ],
+    featured: true,
+    popular: true,
+    load: () => import('./unit-converter'),
+  },
+  {
+    id: 'age-calculator',
+    name: 'Age Calculator',
+    slug: 'age-calculator',
+    description:
+      'Work out an exact age in years, months and days from a date of birth, plus days lived and the next birthday.',
+    categoryId: 'utilities',
+    icon: 'User',
+    keywords: ['date of birth', 'how old am i', 'years months days', 'birthday countdown'],
+    tags: ['utilities', 'date', 'age'],
+    aliases: [
+      'how old am i',
+      'calculate my exact age',
+      'work out someone age from their birth date',
+      'find the date of my next birthday',
+    ],
+    featured: true,
+    load: () => import('./age-calculator'),
+  },
+  {
+    id: 'date-difference-calculator',
+    name: 'Date Difference Calculator',
+    slug: 'date-difference-calculator',
+    description:
+      'Calculate the days, weeks, months and working days between any two dates, with a full breakdown.',
+    categoryId: 'utilities',
+    icon: 'CalendarClock',
+    keywords: ['days between dates', 'interval', 'elapsed time', 'working days', 'span'],
+    tags: ['utilities', 'date', 'difference'],
+    aliases: [
+      'how many days between two dates',
+      'calculate the time between dates',
+      'count the working days between two dates',
+    ],
+    load: () => import('./date-difference-calculator'),
+  },
+  {
+    id: 'percentage-calculator',
+    name: 'Percentage Calculator',
+    slug: 'percentage-calculator',
+    description:
+      'Calculate a percentage of a number, what percent one value is of another, percent change and percent difference.',
+    categoryId: 'utilities',
+    icon: 'Percent',
+    keywords: ['percent of', 'percent change', 'percent difference', 'increase by a percent'],
+    tags: ['utilities', 'percentage', 'maths'],
+    aliases: [
+      'what is 15 percent of 250',
+      'what percentage is 30 of 120',
+      'percentage increase between two numbers',
+      'work out a percentage',
+    ],
+    popular: true,
+    load: () => import('./percentage-calculator'),
+  },
+  {
+    id: 'tip-calculator',
+    name: 'Tip Calculator',
+    slug: 'tip-calculator',
+    description:
+      'Split a restaurant bill with a tip percentage, per-person totals and rounding rules for the final amount.',
+    categoryId: 'utilities',
+    icon: 'Receipt',
+    keywords: ['restaurant', 'gratuity', 'bill split', 'service charge', 'round up'],
+    tags: ['utilities', 'money', 'restaurant'],
+    aliases: [
+      'how much tip should I leave',
+      'split the bill between people with a tip',
+      'calculate a 20 percent tip',
+    ],
+    load: () => import('./tip-calculator'),
+  },
+  {
+    id: 'bmi-calculator',
+    name: 'BMI Calculator',
+    slug: 'bmi-calculator',
+    description:
+      'Calculate your body mass index from metric or imperial measurements and see the WHO weight bands.',
+    categoryId: 'utilities',
+    icon: 'Activity',
+    keywords: ['body mass index', 'healthy weight', 'who bands', 'weight range', 'obesity'],
+    tags: ['utilities', 'health', 'fitness'],
+    aliases: [
+      'calculate my bmi',
+      'is my weight healthy for my height',
+      'what is a healthy weight for my height',
+    ],
+    load: () => import('./bmi-calculator'),
+  },
+  {
+    id: 'loan-calculator',
+    name: 'Loan Calculator',
+    slug: 'loan-calculator',
+    description:
+      'Work out monthly repayments, total interest and a full amortisation schedule for a fixed-rate loan.',
+    categoryId: 'utilities',
+    icon: 'Banknote',
+    keywords: ['amortisation', 'repayment', 'interest', 'mortgage', 'monthly payment'],
+    tags: ['utilities', 'money', 'loan'],
+    aliases: [
+      'calculate my monthly loan payment',
+      'how much interest will i pay on a loan',
+      'work out a loan repayment schedule',
+    ],
+    load: () => import('./loan-calculator'),
+  },
+  {
+    id: 'currency-converter',
+    name: 'Currency Converter',
+    slug: 'currency-converter',
+    description:
+      'Convert amounts between currencies using an editable table of indicative offline rates that you can update yourself.',
+    categoryId: 'utilities',
+    icon: 'ArrowUpDown',
+    keywords: ['exchange rate', 'forex', 'usd', 'eur', 'gbp', 'offline rates'],
+    tags: ['utilities', 'money', 'currency'],
+    aliases: [
+      'convert 100 dollars to euros',
+      'what is 50 pounds in dollars',
+      'change an amount from one currency to another',
+    ],
+    featured: true,
+    load: () => import('./currency-converter'),
+  },
+  {
+    id: 'random-number-generator',
+    name: 'Random Number Generator',
+    slug: 'random-number-generator',
+    description:
+      'Generate random integers in any range with optional unique results, sorting and copy to clipboard.',
+    categoryId: 'utilities',
+    icon: 'Hash',
+    keywords: ['random integer', 'dice', 'pick', 'unique', 'cryptographically secure'],
+    tags: ['utilities', 'random', 'generator'],
+    aliases: [
+      'give me 5 random numbers between 1 and 100',
+      'pick a random number',
+      'generate unique random numbers',
+    ],
+    featured: true,
+    popular: true,
+    load: () => import('./random-number-generator'),
+  },
+  {
+    id: 'qr-code-generator',
+    name: 'QR Code Generator',
+    slug: 'qr-code-generator',
+    description:
+      'Create a QR code from any text or link and download it as a PNG with your own colours, size and margin.',
+    categoryId: 'utilities',
+    icon: 'QrCode',
+    keywords: ['matrix code', 'barcode', 'png download', 'error correction', 'wifi code'],
+    tags: ['utilities', 'image', 'qr'],
+    aliases: [
+      'make a qr code for my website',
+      'create a qr code png',
+      'turn a link into a qr code',
+    ],
+    featured: true,
+    popular: true,
+    load: () => import('./qr-code-generator'),
+  },
+  {
+    id: 'barcode-generator',
+    name: 'Barcode Generator',
+    slug: 'barcode-generator',
+    description:
+      'Render an EAN-13 barcode with a correct check digit on a canvas and download it as a PNG.',
+    categoryId: 'utilities',
+    icon: 'Table',
+    keywords: ['ean13', 'ean-13', 'check digit', 'product code', 'png download'],
+    tags: ['utilities', 'image', 'barcode'],
+    aliases: [
+      'create an ean 13 barcode',
+      'generate a barcode png for a product',
+      'make a scannable barcode',
+    ],
+    load: () => import('./barcode-generator'),
+  },
+  {
+    id: 'password-generator',
+    name: 'Password Generator',
+    slug: 'password-generator',
+    description:
+      'Generate a random password locally with crypto.getRandomValues, choosing length, character sets and exclusions.',
+    categoryId: 'utilities',
+    icon: 'Key',
+    keywords: ['random password', 'secure random', 'strong password', 'character set', 'entropy'],
+    tags: ['utilities', 'security', 'generator'],
+    aliases: [
+      'make me a strong random password',
+      'generate a 20 character password',
+      'create a password with symbols and numbers',
+    ],
+    featured: true,
+    popular: true,
+    load: () => import('./password-generator'),
+  },
+  {
+    id: 'stopwatch',
+    name: 'Stopwatch',
+    slug: 'stopwatch',
+    description:
+      'Run a stopwatch with start, pause, resume, lap and reset, and compare the laps you record.',
+    categoryId: 'utilities',
+    icon: 'Timer',
+    keywords: ['timer', 'lap', 'elapsed time', 'start stop', 'count up'],
+    tags: ['utilities', 'timer', 'time'],
+    aliases: [
+      'start a stopwatch',
+      'time something with laps',
+      'count up a stopwatch',
+    ],
+    popular: true,
+    load: () => import('./stopwatch'),
+  },
+  {
+    id: 'countdown-timer',
+    name: 'Countdown Timer',
+    slug: 'countdown-timer',
+    description:
+      'Set a countdown timer with presets and a Web Audio chime that plays when the time runs out.',
+    categoryId: 'utilities',
+    icon: 'Clock',
+    keywords: ['time limit', 'alarm', 'alarm clock', 'chime', 'preset'],
+    tags: ['utilities', 'timer', 'time'],
+    aliases: [
+      'set a 5 minute countdown',
+      'start a timer that beeps',
+      'count down from ten minutes',
+    ],
+    load: () => import('./countdown-timer'),
+  },
+  {
+    id: 'branded-qr-code',
+    name: 'Branded QR Code',
+    slug: 'branded-qr-code',
+    description:
+      'Put a frame, a logo and a caption around a QR code in your own colours, then download it as a PNG.',
+    categoryId: 'utilities',
+    icon: 'QrCode',
+    keywords: [
+      'branded qr code',
+      'qr code with logo',
+      'custom qr code',
+      'qr code png',
+      'stylised qr',
+      'qr poster',
+    ],
+    tags: ['utilities', 'qr code', 'branding', 'images'],
+    aliases: [
+      'make a qr code with my logo',
+      'add a frame to my qr code',
+      'custom qr code with a caption',
+      'download a branded qr png',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./branded-qr-code'),
+  },
+])

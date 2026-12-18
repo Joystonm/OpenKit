@@ -1,0 +1,336 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-paper: 247 245 239; /* #F7F5EF */
+    --c-card: 255 253 247; /* #FFFDF7 */
+    --c-ink: 23 23 23; /* #171717 */
+    --c-ink-600: 61 61 61;
+    --c-ink-400: 107 107 107;
+    --c-ink-200: 217 213 203;
+    --c-accent-yellow: 255 228 92; /* #FFE45C */
+    --c-accent-blue: 120 169 255; /* #78A9FF */
+    --c-accent-coral: 255 128 102; /* #FF8066 */
+    --c-accent-mint: 159 227 190; /* #9FE3BE */
+    --c-on-accent: 23 23 23;
+    --paper: #f7f5ef;
+    --ink: #171717;
+    --yellow: #ffe45c;
+    --blue: #78a9ff;
+  }
+
+  /* The inverted brutalist theme: same structure, inverted surface and ink. */
+  .dark {
+    --c-paper: 20 20 22;
+    --c-card: 30 30 33;
+    --c-ink: 240 240 232;
+    --c-ink-600: 196 196 188;
+    --c-ink-400: 145 145 138;
+    --c-ink-200: 62 62 68;
+    --paper: #141416;
+    --ink: #f0f0e8;
+    --yellow: #ffe45c;
+    --blue: #78a9ff;
+  }
+
+  * {
+    @apply border-ink;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  ::selection {
+    background: var(--yellow);
+    color: #171717;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* Neo-brutalist form controls need explicit resets so they read consistently */
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input[type='range'] {
+    accent-color: rgb(var(--c-ink));
+  }
+}
+
+/*
+ * Unlayered rules beat Tailwind utilities, so accent surfaces always carry
+ * dark text. That keeps contrast correct in both themes.
+ */
+.bg-accent-yellow,
+.bg-accent-blue,
+.bg-accent-coral,
+.bg-accent-mint {
+  color: rgb(var(--c-on-accent));
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-card font-display font-bold
+           transition-transform duration-100 select-none whitespace-nowrap
+           focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-500
+           disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0;
+  }
+
+  .btn-md {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-default {
+    @apply shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+
+  .btn-primary {
+    @apply bg-accent-yellow shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply bg-accent-blue shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+
+  .btn-dark {
+    @apply bg-ink text-paper shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent shadow-none hover:bg-accent-yellow;
+  }
+
+  .btn-danger {
+    @apply bg-accent-coral shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+
+  .icon-btn {
+    @apply btn h-9 w-9 shrink-0 p-0;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply border-2 border-ink bg-card;
+  }
+
+  .card-brutal {
+    @apply border-2 border-ink bg-card shadow-brutal;
+  }
+
+  .panel {
+    @apply border-2 border-ink bg-card;
+  }
+
+  /* ---------- Forms ---------- */
+  .input {
+    @apply w-full border-2 border-ink bg-card px-3 py-2 text-sm text-ink
+           placeholder:text-ink-400 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-500;
+  }
+
+  .textarea {
+    @apply input resize-y leading-relaxed;
+  }
+
+  .select {
+    @apply input cursor-pointer pr-8;
+  }
+
+  .label {
+    @apply mb-1.5 block font-display text-xs font-bold uppercase tracking-wider text-ink;
+  }
+
+  .hint {
+    @apply text-xs text-ink-400;
+  }
+
+  /* ---------- Layout helpers ---------- */
+  .container-page {
+    @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .rule {
+    @apply border-t-2 border-ink;
+  }
+
+  /* ---------- Chips / badges ---------- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 border-2 border-ink bg-card px-2.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-wide;
+  }
+
+  .chip-yellow {
+    @apply bg-accent-yellow;
+  }
+  .chip-blue {
+    @apply bg-accent-blue;
+  }
+  .chip-coral {
+    @apply bg-accent-coral;
+  }
+  .chip-mint {
+    @apply bg-accent-mint;
+  }
+  .chip-ink {
+    @apply bg-ink text-paper;
+  }
+
+  /* ---------- Editor surfaces ---------- */
+  .code-area {
+    @apply w-full border-2 border-ink bg-[#1c1c1c] p-4 font-mono text-[13px] leading-relaxed text-[#F7F5EF]
+           placeholder:text-[#7a7a7a] focus:outline-none;
+  }
+
+  .output-area {
+    @apply w-full border-2 border-ink bg-card p-4 font-mono text-[13px] leading-relaxed text-ink
+           placeholder:text-ink-400 focus:outline-none;
+  }
+
+  /* Rendered Markdown / HTML preview */
+  .prose-preview {
+    @apply text-[15px] leading-relaxed text-ink;
+  }
+  .prose-preview h1 {
+    @apply mb-2 mt-4 text-2xl;
+  }
+  .prose-preview h2 {
+    @apply mb-2 mt-4 border-b-2 border-ink pb-1 text-xl;
+  }
+  .prose-preview h3 {
+    @apply mb-1.5 mt-3 text-lg;
+  }
+  .prose-preview p {
+    @apply my-2;
+  }
+  .prose-preview ul {
+    @apply my-2 list-disc pl-6;
+  }
+  .prose-preview ol {
+    @apply my-2 list-decimal pl-6;
+  }
+  .prose-preview li {
+    @apply my-0.5;
+  }
+  .prose-preview a {
+    @apply underline decoration-2 underline-offset-2;
+  }
+  .prose-preview code {
+    @apply border border-ink-200 bg-paper px-1 py-0.5 font-mono text-[13px];
+  }
+  .prose-preview pre {
+    @apply my-3 overflow-auto border-2 border-ink bg-[#1c1c1c] p-3 text-paper;
+  }
+  .prose-preview pre code {
+    @apply border-0 bg-transparent p-0 text-paper;
+  }
+  .prose-preview blockquote {
+    @apply my-3 border-l-4 border-ink bg-paper px-3 py-1 italic;
+  }
+  .prose-preview hr {
+    @apply my-4 border-t-2 border-ink;
+  }
+  .prose-preview img {
+    @apply my-2 max-w-full border-2 border-ink;
+  }
+  .prose-preview table {
+    @apply my-3 w-full border-collapse text-sm;
+  }
+  .prose-preview th,
+  .prose-preview td {
+    @apply border-2 border-ink px-2 py-1 text-left;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgba(23, 23, 23, 0.07) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar — subtle, matches the paper background */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b9b4a7 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #b9b4a7;
+  border: 2px solid var(--paper);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #171717;
+}

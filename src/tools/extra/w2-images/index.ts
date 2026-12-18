@@ -1,0 +1,210 @@
+import { defineTools } from '../../define'
+import type { ToolMeta } from '@/types/tool'
+
+/**
+ * Wave-two image tools.
+ *
+ * Every entry here works entirely in the browser: the picture is read with the
+ * File API, processed on a canvas and downloaded again — nothing is uploaded.
+ */
+export const w2ImagesTools: ToolMeta[] = defineTools([
+  {
+    id: 'img-desaturate',
+    name: 'Desaturate Image',
+    slug: 'img-desaturate',
+    description:
+      'Remove the colour from a photo with an adjustable saturation amount, then download the muted copy.',
+    categoryId: 'images',
+    icon: 'Palette',
+    keywords: ['desaturate', 'mute colours', 'greyscale', 'saturation', 'monochrome'],
+    tags: ['images', 'filter'],
+    aliases: [
+      'remove colour from a photo',
+      'make my picture black and white',
+      'desaturate an image',
+      'mute the colours in a picture',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./desaturate'),
+  },
+  {
+    id: 'img-sepia',
+    name: 'Sepia Tone',
+    slug: 'img-sepia',
+    description:
+      'Give a picture a warm sepia tone with an adjustable strength, rendered in your browser.',
+    categoryId: 'images',
+    icon: 'Camera',
+    keywords: ['sepia', 'vintage', 'old photograph', 'warm tone', 'nostalgia'],
+    tags: ['images', 'filter'],
+    aliases: [
+      'add a sepia tone to my photo',
+      'make a photo look vintage',
+      'apply a sepia filter',
+      'give my picture an old time look',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./sepia'),
+  },
+  {
+    id: 'img-invert-colors',
+    name: 'Invert Colours',
+    slug: 'img-invert-colors',
+    description:
+      'Invert every colour channel of an image to get its photographic negative, then download it.',
+    categoryId: 'images',
+    icon: 'Contrast',
+    keywords: ['invert', 'negative', 'reverse colours', 'complement', 'photographic'],
+    tags: ['images', 'filter'],
+    aliases: [
+      'invert the colours of my photo',
+      'make a negative of my picture',
+      'reverse the colours in an image',
+      'swap every colour channel',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./invert'),
+  },
+  {
+    id: 'img-brightness-contrast',
+    name: 'Brightness & Contrast',
+    slug: 'img-brightness-contrast',
+    description:
+      'Brighten or darken a picture and change its contrast with a live before-and-after comparison.',
+    categoryId: 'images',
+    icon: 'Sun',
+    keywords: ['brightness', 'contrast', 'lighten', 'darken', 'tone', 'exposure'],
+    tags: ['images', 'adjust'],
+    aliases: [
+      'make my photo brighter',
+      'increase the contrast of an image',
+      'darken a picture',
+      'fix an overexposed photo',
+    ],
+    featured: false,
+    popular: true,
+    load: () => import('./brightness-contrast'),
+  },
+  {
+    id: 'img-vignette',
+    name: 'Vignette',
+    slug: 'img-vignette',
+    description:
+      'Darken the edges of a photo with a radial vignette you can size and strengthen by hand.',
+    categoryId: 'images',
+    icon: 'Circle',
+    keywords: ['vignette', 'edge darkening', 'radial', 'spotlight', 'focus'],
+    tags: ['images', 'adjust'],
+    aliases: [
+      'add a vignette to my photo',
+      'darken the edges of an image',
+      'put a spotlight on the centre of a picture',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./vignette'),
+  },
+  {
+    id: 'img-dither-converter',
+    name: '1-Bit Dither Converter',
+    slug: 'img-dither-converter',
+    description:
+      'Turn a picture into 1-bit black and white using Bayer ordered dithering or Floyd–Steinberg diffusion.',
+    categoryId: 'images',
+    icon: 'Grid2x2',
+    keywords: ['dither', '1-bit', 'black and white', 'bayer', 'error diffusion', 'retro'],
+    tags: ['images', 'stylise'],
+    aliases: [
+      'make my picture black and white',
+      'dither an image',
+      'convert a photo to 1 bit',
+      'add retro dithering to a picture',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./dither'),
+  },
+  {
+    id: 'img-color-quantizer',
+    name: 'Colour Quantiser',
+    slug: 'img-color-quantizer',
+    description:
+      'Reduce a picture to a handful of colours with median-cut quantisation and copy the resulting hex palette.',
+    categoryId: 'images',
+    icon: 'Sigma',
+    keywords: ['quantise', 'palette', 'median cut', 'reduce colours', 'posterise', 'hex'],
+    tags: ['images', 'colour'],
+    aliases: [
+      'reduce the number of colours in my photo',
+      'make a colour palette from an image',
+      'posterise a picture',
+      'limit an image to 16 colours',
+    ],
+    featured: false,
+    popular: true,
+    load: () => import('./quantizer'),
+  },
+  {
+    id: 'img-mask-applier',
+    name: 'Luminance Mask Applier',
+    slug: 'img-mask-applier',
+    description:
+      'Use one picture as a luminance mask over another image or a colour, with an adjustable opacity.',
+    categoryId: 'images',
+    icon: 'Layers',
+    keywords: ['mask', 'luminance', 'alpha', 'composite', 'overlay'],
+    tags: ['images', 'composite'],
+    aliases: [
+      'use a picture as a mask',
+      'apply a luminance mask to an image',
+      'mask a photo with another picture',
+      'blend a photo through a mask',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./mask-applier'),
+  },
+  {
+    id: 'img-frame-adder',
+    name: 'Frame & Padding Adder',
+    slug: 'img-frame-adder',
+    description:
+      'Add a solid or gradient border, or a padding mat around a picture, with its own width and corner radius.',
+    categoryId: 'images',
+    icon: 'Box',
+    keywords: ['frame', 'border', 'padding', 'mat', 'corner radius', 'gradient'],
+    tags: ['images', 'design'],
+    aliases: [
+      'add a frame around my photo',
+      'put a border on a picture',
+      'add a padding mat to an image',
+      'frame a photo with a gradient',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./frame-adder'),
+  },
+  {
+    id: 'img-blend-mode-explorer',
+    name: 'Blend Mode Explorer',
+    slug: 'img-blend-mode-explorer',
+    description:
+      'Blend two pictures with every Canvas blend mode and compare the results in one labelled grid.',
+    categoryId: 'images',
+    icon: 'Merge',
+    keywords: ['blend mode', 'composite', 'multiply', 'screen', 'overlay'],
+    tags: ['images', 'composite'],
+    aliases: [
+      'compare blend modes',
+      'blend two pictures together',
+      'what does multiply blending look like',
+      'try every canvas blend mode',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./blend-modes'),
+  },
+])

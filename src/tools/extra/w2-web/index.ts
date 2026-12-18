@@ -1,0 +1,211 @@
+import { defineTools } from '../../define'
+import type { ToolMeta } from '@/types/tool'
+
+/**
+ * Web Development tools — wave two.
+ *
+ * Everything in this group runs entirely in the browser. No request is ever
+ * made and no value you type leaves the page.
+ */
+export const w2WebTools: ToolMeta[] = defineTools([
+  {
+    id: 'web-url-parser',
+    name: 'URL Parser',
+    slug: 'web-url-parser',
+    description:
+      'Break a URL into protocol, host, port, path, query and hash, with every part shown percent-decoded.',
+    categoryId: 'web',
+    icon: 'Split',
+    keywords: ['breakdown', 'parts', 'host', 'port', 'percent decode', 'fragment'],
+    tags: ['web', 'url', 'analysis'],
+    aliases: [
+      'break down this url',
+      'split a url into its parts',
+      'show me the components of a link',
+      'decode the path and query of a url',
+    ],
+    featured: false,
+    popular: true,
+    load: () => import('./url-tools'),
+  },
+  {
+    id: 'web-url-builder',
+    name: 'URL Builder',
+    slug: 'web-url-builder',
+    description:
+      'Assemble a URL from labelled parts — scheme, host, port, path, query and hash — and validate the result.',
+    categoryId: 'web',
+    icon: 'Link',
+    keywords: ['construct', 'assemble', 'scheme', 'host', 'port', 'validate'],
+    tags: ['web', 'url', 'builder'],
+    aliases: [
+      'build a url from parts',
+      'assemble a link from its components',
+      'put a scheme host and path together',
+      'make sure my url is valid',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./url-tools'),
+  },
+  {
+    id: 'web-query-string-editor',
+    name: 'Query String Editor',
+    slug: 'web-query-string-editor',
+    description:
+      'Edit a query string as a table of key/value pairs, remove the ones you do not want, and re-encode the result.',
+    categoryId: 'web',
+    icon: 'List',
+    keywords: ['params', 'parameters', 'edit', 'remove', 'encode', 'url'],
+    tags: ['web', 'query', 'url'],
+    aliases: [
+      'edit my query string',
+      'remove a parameter from a url',
+      'split my query string into a table',
+      're-encode url parameters',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./url-tools'),
+  },
+  {
+    id: 'web-anchor-link-builder',
+    name: 'Anchor Link Builder',
+    slug: 'web-anchor-link-builder',
+    description:
+      'Build a same-page #anchor link from a heading, with choices for casing, separators, prefixes and encoding.',
+    categoryId: 'web',
+    icon: 'Hash',
+    keywords: ['fragment', 'slug', 'heading', 'jump link', 'permalink', 'toc'],
+    tags: ['web', 'anchor', 'url'],
+    aliases: [
+      'make an anchor link for a heading',
+      'turn a heading into a url fragment',
+      'build a table of contents link',
+      'what is the anchor for this title',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./url-tools'),
+  },
+  {
+    id: 'web-iframe-generator',
+    name: 'Iframe Generator',
+    slug: 'web-iframe-generator',
+    description:
+      'Generate a sandboxed iframe snippet with a configurable src, size, allow list and sandbox tokens.',
+    categoryId: 'web',
+    icon: 'Code2',
+    keywords: ['embed', 'frame', 'sandbox', 'allow', 'snippet', 'html'],
+    tags: ['web', 'iframe', 'embed'],
+    aliases: [
+      'make an iframe snippet',
+      'generate a sandboxed embed',
+      'embed a page in an iframe',
+      'build an iframe with allow attributes',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./embed-tools'),
+  },
+  {
+    id: 'web-css-selector-converter',
+    name: 'CSS Selector to XPath Converter',
+    slug: 'web-css-selector-converter',
+    description:
+      'Convert a CSS selector into its XPath equivalent and back again, covering classes, ids, attributes and combinators.',
+    categoryId: 'web',
+    icon: 'ArrowUpDown',
+    keywords: ['xpath', 'selector', 'scraping', 'query', 'descendant', 'combinator'],
+    tags: ['web', 'css', 'xpath'],
+    aliases: [
+      'convert a css selector to xpath',
+      'turn this xpath into css',
+      'what xpath matches this selector',
+      'convert a query selector for a scraper',
+    ],
+    featured: false,
+    popular: true,
+    load: () => import('./embed-tools'),
+  },
+  {
+    id: 'web-http-header-parser',
+    name: 'HTTP Header Parser',
+    slug: 'web-http-header-parser',
+    description:
+      'Format a raw HTTP header block and look up what each standard request and response header does.',
+    categoryId: 'web',
+    icon: 'Server',
+    keywords: ['headers', 'request', 'response', 'content-type', 'user-agent', 'format'],
+    tags: ['web', 'http', 'headers'],
+    aliases: [
+      'format these http headers',
+      'explain this request header',
+      'what does access-control-allow-origin do',
+      'parse a raw header block',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./http-tools'),
+  },
+  {
+    id: 'web-domain-rules-checker',
+    name: 'Domain Rules Checker',
+    slug: 'web-domain-rules-checker',
+    description:
+      'Check a host name against the DNS rules offline — label lengths, allowed characters and the top-level domain.',
+    categoryId: 'web',
+    icon: 'ShieldCheck',
+    keywords: ['hostname', 'dns', 'label length', 'tld', 'punycode', 'valid'],
+    tags: ['web', 'domain', 'dns'],
+    aliases: [
+      'is this domain name valid',
+      'check a hostname against dns rules',
+      'why is my domain rejected',
+      'list the top level domains',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./domain-tools'),
+  },
+  {
+    id: 'web-html-tag-reference',
+    name: 'HTML Tag Reference',
+    slug: 'web-html-tag-reference',
+    description:
+      'Search an offline reference of HTML elements with their attributes, semantics, content model and typical use.',
+    categoryId: 'web',
+    icon: 'FileCode',
+    keywords: ['elements', 'tags', 'attributes', 'semantics', 'aria role', 'reference'],
+    tags: ['web', 'html', 'reference'],
+    aliases: [
+      'what does this html tag do',
+      'html element reference',
+      'list html attributes for a tag',
+      'which html element should i use',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./html-tags'),
+  },
+  {
+    id: 'web-cors-explainer',
+    name: 'CORS Explainer',
+    slug: 'web-cors-explainer',
+    description:
+      'Work out what a browser would send for a cross-origin request and which response headers the server must return.',
+    categoryId: 'web',
+    icon: 'Globe',
+    keywords: ['preflight', 'options', 'allow-origin', 'cross origin', 'access control'],
+    tags: ['web', 'cors', 'http'],
+    aliases: [
+      'why is my cors request blocked',
+      'what does a cors preflight send',
+      'which cors headers does my server need',
+      'explain access-control-allow-origin',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./http-tools'),
+  },
+])

@@ -1,0 +1,17 @@
+{
+  "name": "OpenKit — 500+ free online tools",
+  "short_name": "OpenKit",
+  "description": "500+ free tools for your everyday work. No signup, no subscriptions, just tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#F7F5EF",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

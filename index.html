@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F5EF" />
+
+    <title>OpenKit — %TOOL_COUNT% free online tools. Zero barriers.</title>
+    <meta
+      name="description"
+      content="OpenKit is a massive collection of free online tools for developers, designers, creators and businesses. Convert files, edit images, format code and manage data — in your browser. No signup, no subscriptions."
+    />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <meta name="robots" content="index, follow" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenKit" />
+    <meta property="og:title" content="OpenKit — %TOOL_COUNT% free online tools. Zero barriers." />
+    <meta
+      property="og:description"
+      content="%TOOL_COUNT% free tools for your everyday work. Convert files, edit images, format code, manage data, generate content — and much more. No signup. No subscriptions. Just tools."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23FFE45C%22%2F%3E%3Crect%20x%3D%221.25%22%20y%3D%221.25%22%20width%3D%2221.5%22%20height%3D%2221.5%22%20fill%3D%22none%22%20stroke%3D%22%23171717%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M4.5%204.5H9.2V10L14.25%204.5H19.5L11.6%2012L19.5%2019.5H14.25L9.2%2014V19.5H4.5Z%22%20fill%3D%22%23171717%22%2F%3E%3C%2Fsvg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "OpenKit",
+        "url": "%VITE_SITE_URL%/",
+        "description": "%TOOL_COUNT% free online tools for developers, designers, creators and businesses. No signup required.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "%VITE_SITE_URL%/tools?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

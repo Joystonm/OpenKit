@@ -1,0 +1,211 @@
+import { defineTools } from '../../define'
+import type { ToolMeta } from '@/types/tool'
+
+/**
+ * SEO tools — wave two.
+ *
+ * Every tool in this group runs entirely in the browser. No URL is ever
+ * fetched and no value you type leaves the page.
+ */
+export const w2SeoTools: ToolMeta[] = defineTools([
+  {
+    id: 'seo-title-tag-checker',
+    name: 'Title Tag Checker',
+    slug: 'seo-title-tag-checker',
+    description:
+      'Check a title tag against length limits, pixel width, keyword position and duplicate titles, then copy a rewritten suggestion.',
+    categoryId: 'seo',
+    icon: 'Tags',
+    keywords: ['title tag', 'headline length', 'pixel width', 'serp title', 'duplicate title'],
+    tags: ['seo', 'metadata', 'titles'],
+    aliases: [
+      'check my title tag length',
+      'is my title tag too long',
+      'how many pixels wide is my title',
+      'rewrite my seo title',
+    ],
+    featured: false,
+    popular: true,
+    load: () => import('./title-tag-tool'),
+  },
+  {
+    id: 'seo-meta-description-checker',
+    name: 'Meta Description Checker',
+    slug: 'seo-meta-description-checker',
+    description:
+      'Check a meta description for length, pixel width, keyword coverage and calls to action, with a truncated preview of the snippet.',
+    categoryId: 'seo',
+    icon: 'TextCursorInput',
+    keywords: ['meta description', 'snippet length', 'call to action', 'truncation', 'serp snippet'],
+    tags: ['seo', 'metadata', 'snippets'],
+    aliases: [
+      'check my meta description length',
+      'write a better meta description',
+      'will my meta description get cut off',
+      'does my meta description have a call to action',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./meta-description-tool'),
+  },
+  {
+    id: 'seo-slug-checker',
+    name: 'URL Slug Checker',
+    slug: 'seo-slug-checker',
+    description:
+      'Validate a URL slug for length, lower case, hyphenation, stop words and readability, and rewrite a messy slug into a clean one.',
+    categoryId: 'seo',
+    icon: 'Link2',
+    keywords: ['url slug', 'permalink', 'stop words', 'hyphenation', 'clean url'],
+    tags: ['seo', 'urls', 'structure'],
+    aliases: [
+      'is my url slug good for seo',
+      'clean up my url slug',
+      'check my permalink',
+      'should i remove stop words from my url',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./slug-tool'),
+  },
+  {
+    id: 'seo-search-intent-classifier',
+    name: 'Search Intent Classifier',
+    slug: 'seo-search-intent-classifier',
+    description:
+      'Classify a keyword or headline as informational, navigational, commercial or transactional, and see every signal that fired.',
+    categoryId: 'seo',
+    icon: 'Search',
+    keywords: ['search intent', 'informational', 'transactional', 'commercial', 'query analysis'],
+    tags: ['seo', 'keywords', 'research'],
+    aliases: [
+      'what is the search intent of this keyword',
+      'is this query informational or commercial',
+      'work out what someone means when they search this',
+      'classify my keyword intent',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./search-intent-tool'),
+  },
+  {
+    id: 'seo-internal-link-builder',
+    name: 'Internal Link Builder',
+    slug: 'seo-internal-link-builder',
+    description:
+      'Build an internal linking plan from a list of pages and a site map, with anchor text suggestions and orphan page warnings.',
+    categoryId: 'seo',
+    icon: 'Waypoints',
+    keywords: ['internal links', 'anchor text', 'orphan pages', 'link plan', 'site architecture'],
+    tags: ['seo', 'links', 'architecture'],
+    aliases: [
+      'build an internal linking plan',
+      'which pages should link to each other',
+      'find my orphan pages',
+      'suggest anchor text for my internal links',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./internal-link-tool'),
+  },
+  {
+    id: 'seo-redirect-map-builder',
+    name: 'Redirect Map Builder',
+    slug: 'seo-redirect-map-builder',
+    description:
+      'Turn an old and new URL table into a checked redirect map, spotting chains, loops and temporary status codes, and export a CSV.',
+    categoryId: 'seo',
+    icon: 'ArrowLeftRight',
+    keywords: ['redirect map', '301 redirect', 'redirect chain', 'redirect loop', 'csv export'],
+    tags: ['seo', 'redirects', 'migration'],
+    aliases: [
+      'check my redirects for chains and loops',
+      'build a redirect map for my migration',
+      'export a redirect csv',
+      'which of my redirects should be 301 not 302',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./redirect-tool'),
+  },
+  {
+    id: 'seo-hreflang-builder',
+    name: 'Hreflang Builder',
+    slug: 'seo-hreflang-builder',
+    description:
+      'Generate hreflang annotations and link tags for a list of locale and URL pairs, and check that every version is reciprocal.',
+    categoryId: 'seo',
+    icon: 'Languages',
+    keywords: ['hreflang', 'alternate languages', 'locale tags', 'x-default', 'international seo'],
+    tags: ['seo', 'international', 'html'],
+    aliases: [
+      'generate hreflang tags',
+      'build my alternate language annotations',
+      'is my hreflang reciprocal',
+      'add x-default to my site',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./hreflang-tool'),
+  },
+  {
+    id: 'seo-structured-data-validator',
+    name: 'Structured Data Validator',
+    slug: 'seo-structured-data-validator',
+    description:
+      'Validate a JSON-LD block against the required and recommended properties for Article, Product, FAQPage and five other types.',
+    categoryId: 'seo',
+    icon: 'Braces',
+    keywords: ['json-ld', 'schema.org', 'rich results', 'required properties', 'structured data'],
+    tags: ['seo', 'structured data', 'json'],
+    aliases: [
+      'validate my structured data',
+      'check my json-ld for missing fields',
+      'what properties does google require for product schema',
+      'is my article schema complete',
+    ],
+    featured: false,
+    popular: true,
+    load: () => import('./schema-tool'),
+  },
+  {
+    id: 'seo-audit-checklist-generator',
+    name: 'On-Page Audit Checklist',
+    slug: 'seo-audit-checklist-generator',
+    description:
+      'Build a prioritised on-page audit checklist for a page type, grouped by impact and effort, with an export you can share.',
+    categoryId: 'seo',
+    icon: 'ClipboardCheck',
+    keywords: ['on-page audit', 'checklist', 'seo audit', 'page types', 'prioritised checks'],
+    tags: ['seo', 'audit', 'checklist'],
+    aliases: [
+      'generate an on-page seo checklist',
+      'what should i check on a landing page',
+      'give me a page audit checklist',
+      'prioritise my on-page seo tasks',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./audit-tool'),
+  },
+  {
+    id: 'seo-page-speed-priority-scorer',
+    name: 'Page Speed Priority Scorer',
+    slug: 'seo-page-speed-priority-scorer',
+    description:
+      'Score performance issues such as oversized images, render-blocking files and third-party scripts, then rank them by impact.',
+    categoryId: 'seo',
+    icon: 'Gauge',
+    keywords: ['page speed', 'core web vitals', 'render blocking', 'impact vs effort', 'performance'],
+    tags: ['seo', 'performance', 'prioritisation'],
+    aliases: [
+      'score my page speed issues',
+      'which speed fix should i do first',
+      'rank my performance problems by impact',
+      'estimate the impact of my speed fixes',
+    ],
+    featured: false,
+    popular: false,
+    load: () => import('./page-speed-tool'),
+  },
+])

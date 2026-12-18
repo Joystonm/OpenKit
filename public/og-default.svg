@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="OpenKit — 500+ free online tools">
+  <rect width="1200" height="630" fill="#F7F5EF"/>
+
+  <!-- brutalist grid -->
+  <g stroke="#171717" stroke-opacity="0.07" stroke-width="2">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M100 0V630M300 0V630M500 0V630M700 0V630M900 0V630M1100 0V630"/>
+  </g>
+
+  <!-- logo mark -->
+  <g transform="translate(90 88)">
+    <rect x="10" y="10" width="96" height="96" fill="#171717"/>
+    <rect width="96" height="96" fill="#FFE45C" stroke="#171717" stroke-width="6"/>
+    <g transform="scale(4)">
+      <path d="M4.5 4.5H9.2V10L14.25 4.5H19.5L11.6 12L19.5 19.5H14.25L9.2 14V19.5H4.5Z" fill="#171717"/>
+    </g>
+  </g>
+
+  <text x="90" y="330" font-family="Space Grotesk, Segoe UI, Arial, sans-serif" font-size="96" font-weight="700" fill="#171717">Everything you need.</text>
+  <text x="90" y="430" font-family="Space Grotesk, Segoe UI, Arial, sans-serif" font-size="96" font-weight="700" fill="#171717">Nothing to pay.</text>
+
+  <rect x="90" y="470" width="330" height="56" fill="#171717"/>
+  <text x="120" y="508" font-family="Space Grotesk, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#F7F5EF" letter-spacing="2">500+ FREE TOOLS</text>
+
+  <rect x="440" y="470" width="330" height="56" fill="#9FE3BE" stroke="#171717" stroke-width="5"/>
+  <text x="470" y="508" font-family="Space Grotesk, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#171717" letter-spacing="2">NO SIGNUP REQUIRED</text>
+
+  <text x="90" y="580" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" fill="#3D3D3D">openkit.tools — images, video, PDF, code, data and more</text>
+</svg>

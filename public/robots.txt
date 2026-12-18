@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /favorites
+Disallow: /recent
+
+Sitemap: https://openkit.tools/sitemap.xml
