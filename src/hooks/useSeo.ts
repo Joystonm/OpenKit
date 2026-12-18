@@ -89,7 +89,9 @@ export function useSeo({
 /** Resolve a path to an absolute URL using the canonical origin. */
 export function absolute(path: string): string {
   if (/^https?:\/\//i.test(path)) return path
-  const fallback = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://openkit.tools'
+  const fallback =
+    (import.meta.env.VITE_SITE_URL as string | undefined) ??
+    'https://outgoing-mongoose-664.convex.site'
   const origin = typeof window === 'undefined' ? fallback.replace(/\/+$/, '') : window.location.origin
   return `${origin}${path.startsWith('/') ? path : `/${path}`}`
 }

@@ -29,10 +29,11 @@ try {
  * Set `SITE_URL` in the environment (or `VITE_SITE_URL` in `.env`) when the
  * site does not live on the default domain.
  */
-const SITE = (process.env.SITE_URL ?? process.env.VITE_SITE_URL ?? 'https://openkit.tools').replace(
-  /\/+$/,
-  '',
-)
+const SITE = (
+  process.env.SITE_URL ??
+  process.env.VITE_SITE_URL ??
+  'https://outgoing-mongoose-664.convex.site'
+).replace(/\/+$/, '')
 
 await rm(cacheDir, { recursive: true, force: true })
 await mkdir(cacheDir, { recursive: true })

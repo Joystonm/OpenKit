@@ -28,6 +28,7 @@ npm run dev        # http://localhost:5173
 | `npm run seed:convex` | Push the registry into a Convex deployment (needs `CONVEX_SEED_KEY`; the deployment URL comes from `.env.local`) |
 | `npm run convex:dev` | Run the Convex backend locally (needs a deployment) |
 | `npm run convex:deploy` | Deploy the Convex backend |
+| `npm run deploy` | Build the front end, deploy the backend and publish the site to Convex static hosting |
 
 ---
 
@@ -50,6 +51,7 @@ convex/
   feedback.ts    the anonymous feedback mutation
   suggestions.ts the tool suggestion mutation
   catalogue.ts   the guarded mutations that seed the published catalogue
+  convex.config.ts  registers the static-hosting component that serves the site
   _generated/    the code Convex generates (checked in so the project typechecks offline)
 scripts/         build-time generators and the Convex seed script
 docs/            authoring guide, backend and deployment notes
@@ -107,6 +109,13 @@ is no account system and no server-side user data.
 Tool discovery is powered by [Convex](https://convex.dev). The browser never talks to the
 database directly and never sees a credential — it calls the Convex functions over HTTP, and
 the deployment URL is the only thing the front end knows.
+
+The site itself is served by Convex too, through the
+[`@convex-dev/static-hosting`](https://www.npmjs.com/package/@convex-dev/static-hosting)
+component: the built `dist/` folder is uploaded to the deployment's storage and served at
+`https://<deployment>.convex.site`, with the SPA fallback and the asset caching handled for
+you. `npm run deploy` builds the front end, deploys the functions and publishes the site in
+one command.
 
 | Function | Kind | Purpose |
 | --- | --- | --- |

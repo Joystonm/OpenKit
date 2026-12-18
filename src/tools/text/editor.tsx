@@ -29,7 +29,7 @@ const SAMPLE = `# Notes
 Write **Markdown** on the left and see the rendered result on the right.
 
 - Format the text with the toolbar
-- Links like [OpenKit](https://openkit.tools) work
+- Links like [OpenKit](https://outgoing-mongoose-664.convex.site) work
 - Inline \`code\` and code blocks work too
 
 > Everything runs in your browser.

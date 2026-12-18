@@ -16,9 +16,11 @@
     "convex:deploy": "convex deploy",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "npm run typecheck"
+    "lint": "npm run typecheck",
+    "deploy": "npx @convex-dev/static-hosting deploy"
   },
   "dependencies": {
+    "@convex-dev/static-hosting": "^0.2.2",
     "clsx": "^2.1.1",
     "convex": "^1.51.2",
     "date-fns": "^4.1.0",

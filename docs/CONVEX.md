@@ -140,6 +140,7 @@ The functions themselves live in `convex/`:
 | `suggestions.ts` | `submit` — stores a suggested tool |
 | `catalogue.ts` | `replaceTools`, `replaceCategories`, `pruneTools` — the guarded seed mutations |
 | `lib/validation.ts` | the shared rules for the anonymous forms |
+| `convex.config.ts` | registers the `@convex-dev/static-hosting` component that serves the site |
 
 ### Fallback behaviour
 
@@ -151,6 +152,35 @@ catalogue falls back the same way.
 The site therefore always works. With `VITE_CONVEX_URL` set at build time, a production
 build shows the catalogue from the deployment; without it, the build ships the bundled
 registry and the contact forms say plainly that nothing was sent.
+
+---
+
+## 6. The site is served by Convex too
+
+The front end is not on a separate host. The `@convex-dev/static-hosting` component
+serves the built `dist/` folder from the deployment's own storage, so the site lives at
+`https://<deployment>.convex.site` and the functions at
+`https://<deployment>.convex.cloud` — one project, one deployment, one command:
+
+```bash
+npm run deploy
+```
+
+The component is registered in [`convex/convex.config.ts`](../convex/convex.config.ts):
+
+```ts
+const app = defineApp({ httpPrefix: '/api' })
+app.use(staticHosting, { httpPrefix: '/' })
+```
+
+It takes care of the content types, the one-year cache on the hashed assets, and the SPA
+fallback that keeps client-side routes working on a reload. The deployment steps are in
+[`DEPLOYMENT.md`](DEPLOYMENT.md).
+
+One consequence worth knowing: the site and the catalogue share the deployment's usage
+limits. The catalogue queries are cheap, but every asset request the site serves is
+counted against the same deployment.
+
 
 ---
 

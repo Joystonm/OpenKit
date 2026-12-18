@@ -1,8 +1,10 @@
 # Deploying OpenKit
 
-OpenKit is a static Vite build for the front end and a Convex deployment for the backend.
-The two are independent: the front end is a folder of static files, and the backend is a
-Convex project.
+OpenKit is a static Vite build served by Convex static hosting, with the catalogue,
+feedback and suggestions living in the same Convex deployment. One command ships both.
+
+The live site is at `https://outgoing-mongoose-664.convex.site` and the functions are at
+`https://outgoing-mongoose-664.convex.cloud`.
 
 ---
 
@@ -40,34 +42,71 @@ The seed script also falls back to `.env.local` for the deployment URL, which
 
 See [`CONVEX.md`](CONVEX.md) for the details.
 
-### 2. Deploy the backend
+### 2. Ship it
 
 ```bash
-npm run convex:deploy          # or: npx convex deploy
+npm run deploy
 ```
 
-### 3. Deploy the front end
+That runs `npx @convex-dev/static-hosting deploy`, which builds the front end, deploys the
+Convex functions and uploads the built files — in one step. The site is then at
+`https://<deployment>.convex.site`.
 
-The build output in `dist/` is a plain static bundle. It needs one rule: any path that is
-not a file has to serve `index.html`, so client-side routes survive a reload.
+Two details make this work, and both are worth understanding before changing anything:
 
-**Vercel** — `vercel.json` is already in the repository with the build command, the output
-directory, the SPA rewrite and the security headers:
+- **The build gets the right API URL.** The deploy command sets `VITE_CONVEX_URL` to the
+  deployment it is shipping to before the build runs. Building by hand
+  (`npm run build && npx @convex-dev/static-hosting upload --prod`) instead uses whatever
+  `VITE_CONVEX_URL` is in `.env.local`, which after the first `convex dev` is the
+  *development* deployment — the site would then talk to the wrong backend.
+- **The files are published atomically.** Every file is uploaded first, then a single
+  mutation swaps the live manifest over. A failed upload leaves the previous version
+  serving rather than a half-updated site.
+
+To ship the files without rebuilding:
 
 ```bash
-npm i -g vercel
-vercel            # first time; then vercel --prod
+npx @convex-dev/static-hosting upload --build --prod
 ```
 
-**Any other static host** — Cloudflare Pages, GitHub Pages, S3, nginx — the requirement is
-the same:
+### 3. Set the canonical origin
 
-- build command: `npm run build`
-- output directory: `dist`
-- rewrite every unmatched path to `/index.html`
-- set `VITE_SITE_URL` to the origin the site is served from, so canonical URLs, the
-  sitemap and the Open Graph tags are right
-- set `VITE_CONVEX_URL` to the Convex deployment URL
+`VITE_SITE_URL` decides the canonical URLs, the sitemap, `robots.txt` and the Open Graph
+tags. It has to match the origin the site is actually served from:
+
+```bash
+VITE_SITE_URL=https://outgoing-mongoose-664.convex.site
+```
+
+It lives in `.env`, which is committed because it holds nothing secret.
+
+---
+
+## How static hosting is wired
+
+[`convex/convex.config.ts`](../convex/convex.config.ts) registers the
+`@convex-dev/static-hosting` component and gives the static site the root of the
+deployment's site domain:
+
+```ts
+import { defineApp } from 'convex/server'
+import staticHosting from '@convex-dev/static-hosting/convex.config'
+
+const app = defineApp({ httpPrefix: '/api' })
+app.use(staticHosting, { httpPrefix: '/' })
+
+export default app
+```
+
+The component handles the parts that are easy to get wrong: the right `Content-Type` for
+every file, a one-year cache on the hashed assets, an ETag on the HTML, and the SPA
+fallback — a path with no extension that is not a file is answered with `index.html`, so a
+reload on `/tools/json-formatter` still lands on the tool. A path *with* an extension that
+is missing gets a real 404.
+
+`vercel.json` is still in the repository, so the site can also be hosted on Vercel if that
+is ever wanted: it carries the build command, the output directory, the SPA rewrite and
+the security headers.
 
 ---
 
@@ -75,9 +114,10 @@ the same:
 
 | Request | Handled by |
 | --- | --- |
-| `/` , `/tools` , `/tools/:slug` , `/categories/…` | `index.html` (the React app) |
-| any other path | `index.html` (SPA fallback) |
+| `https://<deployment>.convex.site/` , `/tools` , `/tools/:slug` , `/categories/…` | `index.html` (the React app) |
+| any other path without a file extension | `index.html` (SPA fallback) |
 | `/assets/*` | immutable, one-year cache |
+| `https://<deployment>.convex.site/assets/missing.js` | 404 |
 | `https://<deployment>.convex.cloud/api/query` | Convex — the catalogue |
 | `https://<deployment>.convex.cloud/api/mutation` | Convex — feedback and suggestions |
 
@@ -92,7 +132,7 @@ and no `/api` route on the static host.
 | --- | --- | --- | --- |
 | `CONVEX_SEED_KEY` | Deployment only | For seeding | The key the catalogue mutations check. Set it with `npx convex env set`. |
 | `VITE_CONVEX_URL` | Build time | For the real backend | The deployment URL, e.g. `https://your-deployment.convex.cloud`. Without it the site uses the bundled registry. |
-| `VITE_SITE_URL` | Build time | Optional | The canonical origin of the site. Used for canonical URLs, the sitemap, `robots.txt` and Open Graph tags. Defaults to `https://openkit.tools`. |
+| `VITE_SITE_URL` | Build time | For the real backend | The canonical origin of the site. Used for canonical URLs, the sitemap, `robots.txt` and Open Graph tags. Set it to the `.convex.site` address. |
 | `VITE_GITHUB_URL` | Build time | Optional | Adds the GitHub link to the footer. Omit it if there is no real repository — the link is not rendered at all. |
 
 Never put a credential in a `VITE_`-prefixed variable: everything with that prefix is
@@ -109,10 +149,12 @@ same job for the build script and overrides it for the sitemap and `robots.txt`.
 1. `curl -X POST "https://<deployment>.convex.cloud/api/query" -H 'Content-Type: application/json' -d '{"path":"tools:listTools","args":{},"format":"json"}'` returns `{"status":"success",…}` (`curl.exe` in Windows PowerShell).
 2. `https://<site>/sitemap.xml` lists every tool.
 3. `https://<site>/robots.txt` points at the sitemap.
-4. Open a tool page, drop a file, and check the network tab: no file content leaves the
+4. `https://<site>/tools/json-formatter` returns the app, not a 404 — that is the SPA
+   fallback working.
+5. Open a tool page, drop a file, and check the network tab: no file content leaves the
    browser for tools marked as local.
-5. Post feedback from `/contact` and confirm a row in `toolFeedback`.
-6. Check that the console is clean on the homepage, the directory and a tool page.
+6. Post feedback from `/contact` and confirm a row in `toolFeedback`.
+7. Check that the console is clean on the homepage, the directory and a tool page.
 
 ---
 
@@ -126,6 +168,17 @@ npm run dev           # terminal 2 — the Vite dev server with hot reload
 `convex dev` writes `CONVEX_DEPLOYMENT` and `VITE_CONVEX_URL` into `.env.local`, so the
 front end talks to the development deployment while you work. Restart the Vite dev
 server after the first `convex dev` so it picks the new environment file up.
+
+The dev server, not the hosted site, is the main development loop — it keeps hot reload
+and source maps. Upload the files to the hosted deployment as a smoke test before a
+release:
+
+```bash
+npx @convex-dev/static-hosting upload --build
+```
+
+That catches differences in routing, cache headers and the SPA fallback that the dev
+server cannot show.
 
 Without a deployment the site still runs completely: the catalogue falls back to the
 bundled registry and the feedback forms report that they were not persisted.

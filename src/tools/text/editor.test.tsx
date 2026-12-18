@@ -66,9 +66,11 @@ describe('Markdown Editor', () => {
     renderEditor()
 
     const textarea = screen.getByLabelText('Markdown source')
-    fireEvent.change(textarea, { target: { value: '[OpenKit](https://openkit.tools)' } })
+    fireEvent.change(textarea, {
+      target: { value: '[OpenKit](https://outgoing-mongoose-664.convex.site)' },
+    })
 
-    expect(previewHtml()).toContain('href="https://openkit.tools"')
+    expect(previewHtml()).toContain('href="https://outgoing-mongoose-664.convex.site"')
   })
 
   it('escapes HTML in the Markdown instead of rendering it', () => {
